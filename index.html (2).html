@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics — 50-Question Multiple-Choice Quiz</title>
+<style>
+:root{--navy:#183153;--blue:#2563eb;--pale:#eff6ff;--ink:#1f2937;--muted:#64748b;--line:#dbe3ee;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:var(--navy);color:white;padding:28px 18px;text-align:center}header h1{margin:0 0 6px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#dbeafe}
+main{max-width:900px;margin:24px auto;padding:0 16px 40px}.intro,.question,.results{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0f172a0a}
+.details{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}.details span{background:var(--pale);padding:6px 10px;border-radius:20px}
+.section-title{font-size:20px;color:var(--navy);margin:28px 0 12px;padding:0 2px 7px;border-bottom:2px solid var(--line)}
+.question h3{font-size:17px;margin:0 0 12px}.number{color:var(--blue);font-weight:700;margin-right:6px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.option{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:#fff}
+.option:hover{background:var(--pale);border-color:#93c5fd}.option input{accent-color:var(--blue);width:17px;height:17px}
+.option.correct{border-color:var(--green);background:#f0fdf4}.option.wrong{border-color:var(--red);background:#fef2f2}
+.feedback{font-size:14px;font-weight:700;margin-top:9px}.good{color:var(--green)}.bad{color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.actions button{border:0;border-radius:9px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:var(--ink)}
+.results{display:none}.results h2{margin:0 0 8px}.score{font-size:28px;font-weight:800;color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+@media(max-width:560px){.options{grid-template-columns:1fr}.question{padding:15px}}
+@media print{body{background:white}header{background:white;color:black;padding:10px}header p{color:black}.intro,.question{box-shadow:none;break-inside:avoid}.actions,.results{display:none!important}.option{padding:5px}}
+</style>
+</head>
+<body>
+<header><h1>Mathematics Practice Quiz</h1><p>50-Question Multiple-Choice Assessment</p></header>
+<main>
+<section class="intro">
+  <div class="details"><span>50 questions</span><span>1 point each</span><span>3 sections</span><span>Choose one answer per question</span></div>
+  <p><strong>Instructions:</strong> Read each question carefully. Select the correct answer from the four choices. For fractions, choose the answer in its simplest form. When you finish, click <strong>Submit Answers</strong> to see your score and review the correct answers.</p>
+  <p><strong>Name:</strong> ______________________________ &nbsp; <strong>Date:</strong> ______________</p>
+</section>
+<form id="quiz"></form>
+<div class="actions">
+  <button class="primary" type="button" id="submit">Submit Answers</button>
+  <button class="secondary" type="button" onclick="window.print()">Print Quiz</button>
+  <button class="secondary" type="button" id="reset">Try Again</button>
+</div>
+<section class="results" id="results" aria-live="polite"></section>
+<footer>Mathematics • Integers • Fractions • Percentages</footer>
+</main>
+<script>
+const questions = [{"section": "Section A: Adding and Subtracting Integers", "q": "What is (−8) + 15?", "opts": ["−7", "7", "23", "−23"], "a": 1}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is 12 + (−19)?", "opts": ["7", "−7", "31", "−31"], "a": 1}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is (−14) + (−9)?", "opts": ["23", "−5", "−23", "−25"], "a": 2}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is 23 − 31?", "opts": ["8", "−8", "54", "−54"], "a": 1}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is (−7) − 12?", "opts": ["−19", "19", "5", "−5"], "a": 0}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is 18 − (−6)?", "opts": ["12", "−24", "24", "−12"], "a": 2}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is (−25) − (−11)?", "opts": ["14", "−36", "−14", "36"], "a": 2}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is −16 + 28?", "opts": ["−12", "44", "12", "−44"], "a": 2}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is 34 + (−47)?", "opts": ["13", "−13", "81", "−81"], "a": 1}, {"section": "Section A: Adding and Subtracting Integers", "q": "What is (−13) − (−20)?", "opts": ["−7", "33", "−33", "7"], "a": 3}, {"section": "Section B: Operations with Fractions", "q": "What is 1/3 + 1/4?", "opts": ["2/7", "1/7", "7/12", "7/24"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 2/5 + 1/3?", "opts": ["3/8", "11/15", "7/15", "3/15"], "a": 1}, {"section": "Section B: Operations with Fractions", "q": "What is 3/8 + 1/6?", "opts": ["4/14", "13/24", "1/24", "5/12"], "a": 1}, {"section": "Section B: Operations with Fractions", "q": "What is 2/7 + 3/5?", "opts": ["5/12", "17/35", "31/35", "6/35"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 5/12 + 1/8?", "opts": ["6/20", "7/24", "13/24", "11/24"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 3/4 − 1/6?", "opts": ["2/10", "1/2", "7/12", "5/12"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 5/6 − 1/4?", "opts": ["4/2", "1/2", "7/10", "7/12"], "a": 3}, {"section": "Section B: Operations with Fractions", "q": "What is 7/8 − 1/3?", "opts": ["6/5", "13/24", "5/24", "11/24"], "a": 1}, {"section": "Section B: Operations with Fractions", "q": "What is 4/5 − 2/7?", "opts": ["18/35", "6/35", "2/2", "2/5"], "a": 0}, {"section": "Section B: Operations with Fractions", "q": "What is 11/12 − 1/3?", "opts": ["10/9", "5/12", "7/12", "1/2"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 2/3 × 3/5?", "opts": ["6/8", "5/8", "2/5", "1/5"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 4/7 × 2/3?", "opts": ["6/10", "8/21", "8/10", "2/7"], "a": 1}, {"section": "Section B: Operations with Fractions", "q": "What is 5/8 × 4/9?", "opts": ["20/17", "9/32", "5/18", "5/12"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 3/10 × 5/6?", "opts": ["1/4", "8/16", "3/16", "1/2"], "a": 0}, {"section": "Section B: Operations with Fractions", "q": "What is 7/12 × 6/11?", "opts": ["13/23", "7/22", "7/11", "6/22"], "a": 1}, {"section": "Section B: Operations with Fractions", "q": "What is 1/2 ÷ 2/3?", "opts": ["1/3", "3/4", "4/3", "2/5"], "a": 1}, {"section": "Section B: Operations with Fractions", "q": "What is 3/4 ÷ 5/6?", "opts": ["10/9", "5/8", "9/10", "2/3"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 2/5 ÷ 3/7?", "opts": ["6/35", "15/14", "14/15", "5/14"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 5/8 ÷ 2/9?", "opts": ["10/72", "16/45", "45/16", "45/18"], "a": 2}, {"section": "Section B: Operations with Fractions", "q": "What is 4/11 ÷ 2/5?", "opts": ["8/55", "10/11", "11/10", "2/11"], "a": 1}, {"section": "Section C: Percentages of an Amount", "q": "What is 10% of 80?", "opts": ["0.8", "10", "8", "18"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 20% of 150?", "opts": ["15", "30", "20", "45"], "a": 1}, {"section": "Section C: Percentages of an Amount", "q": "What is 25% of 64?", "opts": ["12", "18", "16", "32"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 50% of 100?", "opts": ["25", "10", "50", "75"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 15% of 200?", "opts": ["15", "20", "30", "35"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 30% of 90?", "opts": ["9", "30", "63", "27"], "a": 3}, {"section": "Section C: Percentages of an Amount", "q": "What is 40% of 250?", "opts": ["40", "90", "100", "125"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 5% of 360?", "opts": ["5", "36", "18", "72"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 75% of 120?", "opts": ["30", "75", "90", "100"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 12% of 300?", "opts": ["12", "30", "36", "48"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 35% of 160?", "opts": ["35", "48", "56", "64"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 8% of 450?", "opts": ["8", "45", "36", "54"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 60% of 85?", "opts": ["34", "50", "51", "68"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 18% of 250?", "opts": ["18", "40", "45", "55"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 45% of 200?", "opts": ["45", "80", "90", "100"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 2.5% of 400?", "opts": ["2.5", "4", "10", "20"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 125% of 48?", "opts": ["48", "6", "60", "72"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 22% of 150?", "opts": ["22", "30", "33", "36"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 65% of 80?", "opts": ["40", "48", "52", "65"], "a": 2}, {"section": "Section C: Percentages of an Amount", "q": "What is 7.5% of 240?", "opts": ["7.5", "16", "18", "24"], "a": 2}];
+const letters = ["A","B","C","D"];
+const quiz = document.getElementById("quiz");
+let submitted = false;
+let previousSection = "";
+questions.forEach((item,i)=>{
+  if(item.section !== previousSection){
+    const title=document.createElement("h2");
+    title.className="section-title";
+    title.textContent=item.section;
+    quiz.appendChild(title);
+    previousSection=item.section;
+  }
+  const section=document.createElement("section");
+  section.className="question";
+  section.id="question-"+i;
+  const heading=document.createElement("h3");
+  heading.innerHTML=`<span class="number">${i+1}.</span> ${item.q}`;
+  section.appendChild(heading);
+  const options=document.createElement("div"); options.className="options";
+  item.opts.forEach((opt,j)=>{
+    const label=document.createElement("label"); label.className="option";
+    label.innerHTML=`<input type="radio" name="q${i}" value="${j}"><span><strong>${letters[j]}.</strong> ${opt}</span>`;
+    options.appendChild(label);
+  });
+  section.appendChild(options);
+  const feedback=document.createElement("div"); feedback.className="feedback"; feedback.id="feedback-"+i;
+  section.appendChild(feedback); quiz.appendChild(section);
+});
+document.getElementById("submit").addEventListener("click",()=>{
+  let score=0, unanswered=0;
+  questions.forEach((item,i)=>{
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    const labels=document.querySelectorAll(`#question-${i} .option`);
+    labels.forEach((label,j)=>{
+      label.classList.remove("correct","wrong");
+      if(j===item.a) label.classList.add("correct");
+      if(chosen && Number(chosen.value)===j && j!==item.a) label.classList.add("wrong");
+    });
+    const fb=document.getElementById("feedback-"+i);
+    if(!chosen){unanswered++;fb.textContent=`Not answered. Correct answer: ${letters[item.a]}. ${item.opts[item.a]}`;fb.className="feedback bad";}
+    else if(Number(chosen.value)===item.a){score++;fb.textContent="Correct!";fb.className="feedback good";}
+    else{fb.textContent=`Incorrect. Correct answer: ${letters[item.a]}. ${item.opts[item.a]}`;fb.className="feedback bad";}
+  });
+  const results=document.getElementById("results");
+  results.style.display="block";
+  const percent=Math.round(score/questions.length*100);
+  results.innerHTML=`<h2>Your Results</h2><div class="score">${score} / ${questions.length} (${percent}%)</div><p>You left ${unanswered} question(s) unanswered.</p><p>${percent>=80?"Excellent work! Keep it up.":percent>=60?"Good effort! Review the questions you missed.":"Keep practising. Review the worked examples and try again."}</p>`;
+  results.scrollIntoView({behavior:"smooth",block:"center"});
+  submitted=true;
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  quiz.reset();
+  document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));
+  document.querySelectorAll(".feedback").forEach(x=>{x.textContent="";x.className="feedback";});
+  const results=document.getElementById("results");results.style.display="none";results.innerHTML="";
+  submitted=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
